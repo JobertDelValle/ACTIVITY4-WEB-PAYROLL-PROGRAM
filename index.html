@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>GRC Payroll Program</title>
+  <style>
+    body {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 100vh;
+        width: 100%;
+        padding: 0 10px;
+        overflow: hidden;
+       
+    }
+
+    body::before {
+        content: "";
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100vw;
+        height: 100vh;
+        background: url("https://cdn.wallpapersafari.com/88/9/UdApOC.jpg");
+        background-position: center;
+        background-size: cover;
+        background-repeat: no-repeat;
+        z-index: -1;
+    }
+
+    .container {
+        background: rgba(255, 255, 255, 0.1);
+        border-radius: 15px;
+        padding: 20px 30px;
+        backdrop-filter: blur(1px);
+        -webkit-backdrop-filter: blur(1px);
+        box-shadow: 0 8px 32px rgba(0, 0, 0, 0.25);
+        border: 1px solid rgba(255, 255, 255, 0.3);
+        color: white;
+      
+    }
+
+    h2 {
+        color: rgb(219, 9, 9);
+        text-shadow: 0 0 5px black; 
+    }
+
+    label {
+        color: rgb(255, 255, 255);
+        text-shadow: 0 0 15px rgb(0, 0, 0); 
+        font-weight: bold;
+        margin: 5px 0;
+        display: block;
+        text-align: center;
+
+    }
+
+    input {
+        width: 90%;
+        padding: 5px;
+        margin-bottom: 10px;
+        border-radius: 5px;
+        border: 2px solid #000;
+        
+    }
+
+    button {
+        background: rgb(16, 187, 240);
+        border: 2px solid black;
+        padding: 8px 20px;
+        margin: 10px auto;
+        border-radius: 8px;
+        cursor: pointer;
+        font-weight: bold;
+    }
+
+    button:hover {
+        background: lightgray;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h2>GRC PAYROLL PROGRAM</h2>
+    <form id="payrollForm">
+      <label>ID NUMBER</label>
+      <input type="text" name="id" required>
+      
+      <label>LAST NAME</label>
+      <input type="text" name="lastName" required>
+      
+      <label>FIRST NAME</label>
+      <input type="text" name="firstName" required>
+      
+      <label>MIDDLE NAME</label>
+      <input type="text" name="middleName">
+      
+      <label>POSITION</label>
+      <input type="text" name="position" required>
+      
+      <label>RATE</label>
+      <input type="number" name="rate" required>
+      
+      <label>WORK DAYS</label>
+      <input type="number" name="days" required>
+      
+      <button type="submit">SUBMIT</button>
+    </form>
+  </div>
+
+  <script>
+    document.getElementById("payrollForm").addEventListener("submit", function(e) {
+      e.preventDefault();
+      
+      
+      const data = {
+        id: this.id.value,
+        lastName: this.lastName.value,
+        firstName: this.firstName.value,
+        middleName: this.middleName.value,
+        position: this.position.value,
+        rate: parseFloat(this.rate.value),
+        days: parseInt(this.days.value)
+      };
+      
+      
+      localStorage.setItem("payrollData", JSON.stringify(data));
+      
+      
+      window.location.href = "display.html";
+    });
+  </script>
+</body>
+</html>

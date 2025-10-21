@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Payroll Program</title>
+  <style>
+    body {
+        background:rgb(255, 255, 255);
+        font-family: Arial, sans-serif;
+        text-align: center;
+        
+    }
+    .container {
+        width: 350px;
+        margin: 100px auto;
+        padding: 40px 30px;
+        border-radius: 20px;
+        background: #e0e0e0;
+        box-shadow: 9px 9px 16px #babecc,
+                    -9px -9px 16px #ffffff;
+        text-align: center;
+    }
+    h2 {
+        font-weight: bold;
+        margin-bottom: 20px;
+    }
+    .row {
+        text-align: left;
+        margin: 5px 0;
+    }
+    .deductions {
+        margin-top: 20px;
+        text-align: left;
+    }
+    .deductions h3 {
+        text-align: center;
+    }
+    .total {
+        margin-top: 15px;
+        font-weight: bold;
+    }
+
+    button {
+        width: 85%;
+        padding: 12px;
+        margin-top: 20px;
+        border: none;
+        outline: none;
+        border-radius: 12px;
+        background: #e0e0e0;
+        box-shadow: 10px 10px 15px #babecc,
+                    -10px -10px 15px #ffffff;
+        cursor: pointer;
+        font-weight: bold;
+        transition: all 0.2s ease-in-out;
+    }
+
+    button:active {
+        box-shadow: inset 5px 5px 10px #babecc,
+                    inset -5px -5px 10px #ffffff;
+    }
+
+
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h2>PAYROLL PROGRAM</h2>
+    <div id="info"></div>
+    <div class="deductions">
+      <h3>DEDUCTIONS</h3>
+      <div id="deductions"></div>
+    </div>
+    <div class="total">
+      <p id="netPay"></p>
+    </div>
+
+    <button onclick="window.location.href='index.html'">Done</button>
+
+  </div>
+
+  <script>
+  
+    const data = JSON.parse(localStorage.getItem("payrollData"));
+
+    if (data) {
+      const gross = data.rate * data.days;
+      const sss = gross * 0.05;
+      const pagibig = gross * 0.03;
+      const philhealth = gross * 0.02;
+      const tax = gross * 0.05;
+      const totalDeduction = sss + pagibig + philhealth + tax;
+      const net = gross - totalDeduction;
+
+   
+      document.getElementById("info").innerHTML = `
+        <div class="row"><b>ID:</b> ${data.id}</div>
+        <div class="row"><b>NAME:</b> ${data.lastName}, ${data.firstName} ${data.middleName}</div>
+        <div class="row"><b>POSITION:</b> ${data.position}</div>
+        <div class="row"><b>RATE:</b> ${data.rate}</div>
+        <div class="row"><b>DAYS:</b> ${data.days}</div>
+        <div class="row"><b>GROSS PAY:</b> ${gross.toFixed(2)}</div>
+      `;
+
+      
+      document.getElementById("deductions").innerHTML = `
+        <div class="row">SSS (5%): ${sss.toFixed(2)}</div>
+        <div class="row">PAG-IBIG (3%): ${pagibig.toFixed(2)}</div>
+        <div class="row">PHILHEALTH (2%): ${philhealth.toFixed(2)}</div>
+        <div class="row">TAX (5%): ${tax.toFixed(2)}</div>
+        <div class="row"><b>TOTAL DEDUCTION:</b> ${totalDeduction.toFixed(2)}</div>
+      `;
+
+      
+      document.getElementById("netPay").textContent = `NET PAY: ${net.toFixed(2)}`;
+
+    
+    }
+  </script>
+</body>
+</html>
